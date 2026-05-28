@@ -1,0 +1,20 @@
+import { Router } from 'express';
+import { signup, login } from './auth.service.js';
+import { successResponse } from '../common/utils/index.js';
+const router = Router();
+router.post("/signup", async (req, res) => {
+    const account = await signup(req.body);
+    return successResponse(res, {
+        message: "Signup successful",
+        results: account
+    });
+});
+router.post("/login", async (req, res, next) => {
+    const account = await login(req.body);
+    return successResponse(res, {
+        message: "Login successful",
+        results: account
+    });
+});
+export default router;
+//# sourceMappingURL=auth.controller.js.map
